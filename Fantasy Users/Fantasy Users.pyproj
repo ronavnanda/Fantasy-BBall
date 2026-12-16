@@ -24,6 +24,7 @@
   <ItemGroup>
     <Compile Include="calculations.py" />
     <Compile Include="Fantasy_Users.py" />
+    <Compile Include="main.py" />
   </ItemGroup>
   <ItemGroup>
     <Interpreter Include="env\">
