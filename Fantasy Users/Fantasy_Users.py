@@ -50,7 +50,7 @@ scottie_barnes.seasons = {
 #print(scottie_barnes.projected_avg())
 #print(scottie_barnes.projected_total(scottie_barnes.expected_games_played()))
 
-#this is where AI does everything
+###
 
 import requests
 

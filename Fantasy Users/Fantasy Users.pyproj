@@ -4,7 +4,7 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>5b7fe493-30c1-4401-8bad-0a7ed6ff1dfc</ProjectGuid>
     <ProjectHome>.</ProjectHome>
-    <StartupFile>calculations.py</StartupFile>
+    <StartupFile>main.py</StartupFile>
     <SearchPath>
     </SearchPath>
     <WorkingDirectory>.</WorkingDirectory>
