@@ -1,7 +1,8 @@
 #do players do better against teams under .500?
 import requests
 
-URL = "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4431671/gamelog"
+jmc = 4431671
+URL = f"https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{jmc}/gamelog"
 data = requests.get(URL).json()
 
 
@@ -31,3 +32,5 @@ print(f"Game one fantasy points: {total_fpts}")
 
 above = [0,1,7]
 below = [2,3,4,5,6]
+
+#teams below .5: PHX, NOLA, jazz, lac, kings, bulls, pacers, cavs, raptors, nets, wizards, hornets, bucks (count: 13)
