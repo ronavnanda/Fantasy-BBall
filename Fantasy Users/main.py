@@ -1,33 +1,33 @@
-import json
-
-video_games = {
-    "F1: 2023": {
-        "hours_played": 313
-    },
-    "Roblox": {
-        "hours_played": 5000 
-    },
-    "Microsoft Flight Simulator": {
-        "hours_played": 11
-    }
-}
-
-with open("data/video_games.json", "w") as file:
-    json.dump(video_games, file, indent=2)
-
-with open("data/video_games.json", "r") as file:
-    loaded_games = json.load(file)
-   
-print(loaded_games)
-
 #do players do better against teams under .500?
-
 import requests
 
-URL = "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4433134/gamelog"
+URL = "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4431671/gamelog"
 data = requests.get(URL).json()
 
-print(data["seasonTypes"][0].keys())
 
-#for i, st in enumerate(data["seasonTypes"]):
-#  print(i, st["displayName"])
+
+december = 0
+game_num = 0
+
+stat_line = data["seasonTypes"][0]["categories"][december]["events"][game_num]["stats"]
+print(f"Player Jaden McDaniels Game 1 State Line: {stat_line}")
+
+
+#0 = mins, 1 = fg ratio, 2 = fg%, 3 = 3pt, 4 = 3pt%, 5 = ft, 6 = ft%, 7 = reb, 8 = ast, 9 = blk, 10 = stl, 11 = fouls, 12 = to, 13 = pts
+ast_fpts = int(data["seasonTypes"][0]["categories"][december]["events"][game_num]["stats"][8])*1.5
+reb_fpts = int(data["seasonTypes"][0]["categories"][december]["events"][game_num]["stats"][7])*1.5
+stl_fpts = int(data["seasonTypes"][0]["categories"][december]["events"][game_num]["stats"][10])*4
+blk_fpts = int(data["seasonTypes"][0]["categories"][december]["events"][game_num]["stats"][9])*4
+to_fpts = int(data["seasonTypes"][0]["categories"][december]["events"][game_num]["stats"][12])*(-2)
+pts_fpts = int(data["seasonTypes"][0]["categories"][december]["events"][game_num]["stats"][13])
+fgm_fpts = int(data["seasonTypes"][0]["categories"][december]["events"][game_num]["stats"][1].split("-")[0])*2
+fga_fpts = int(data["seasonTypes"][0]["categories"][december]["events"][game_num]["stats"][1].split("-")[1])*(-1)
+fta_fpts = int(data["seasonTypes"][0]["categories"][december]["events"][game_num]["stats"][5].split("-")[0])*(-1)
+ftmi_fpts = (int(data["seasonTypes"][0]["categories"][december]["events"][game_num]["stats"][5].split("-")[1])-int(data["seasonTypes"][0]["categories"][december]["events"][game_num]["stats"][5].split("-")[0]))*(-1)
+three_pm_fpts = int(data["seasonTypes"][0]["categories"][december]["events"][game_num]["stats"][3].split("-")[0])
+
+total_fpts = ast_fpts + reb_fpts + stl_fpts + blk_fpts + to_fpts + pts_fpts + fgm_fpts + fga_fpts + fta_fpts + fta_fpts + ftmi_fpts + three_pm_fpts
+print(f"Game one fantasy points: {total_fpts}")
+
+above = [0,1,7]
+below = [2,3,4,5,6]
