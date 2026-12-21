@@ -34,6 +34,33 @@ def calc_fpts(player_id, month, game_num):
 
 #next ideas.. create a fn that calculates fpts. then create another fn that calculates below_500 avg, above_500 avg, and avg. then prolly use smth to visualize..
 
-x, y = calc_fpts(5037871, 0, 0)
-print(x)
-print(y)
+month = {"december": 0, "november": 1, "october": 2}
+ 
+def avg_fpts(player_id):
+    URL = f"https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{player_id}/gamelog"
+    data = requests.get(URL).json()
+
+    btotal = bcounter = atotal = acounter = 0
+
+    for i in range(3):      #0,1,2
+        for ix in range(len(data["seasonTypes"][0]["categories"][i]["events"])):        #say 5 games in december, or wtv month. len gives 5. range gives 0,1,2,3,4
+            x, y = calc_fpts(player_id, i, ix)
+            if x in below_500:
+                btotal += y
+                bcounter += 1
+            else:
+                atotal += y
+                acounter += 1
+
+    b_avg = btotal/bcounter
+    a_avg = atotal/acounter
+    return b_avg, a_avg
+
+
+#x, y = calc_fpts(5037871, 0, 0)
+#print(x)
+#print(y)
+
+b, a = avg_fpts(jmc)
+print(b)
+print(a)
