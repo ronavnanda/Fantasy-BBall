@@ -45,23 +45,21 @@ def avg_fpts(player_id):
             else:
                 total_fpts_against_teams_above_500 += y
                 games_played_against_above_500_teams += 1
+    if games_played_against_above_500_teams == 0 or games_played_against_below_500_teams == 0:
+        return 0, 0
 
-    avg_against_bad_teams = total_fpts_against_teams_below_500/games_played_against_below_500_teams
-    avg_against_good_teams = total_fpts_against_teams_above_500/games_played_against_above_500_teams
+    avg_against_bad_teams = round(total_fpts_against_teams_below_500/games_played_against_below_500_teams, 2)
+    avg_against_good_teams = round(total_fpts_against_teams_above_500/games_played_against_above_500_teams, 2)
     return avg_against_bad_teams, avg_against_good_teams
 
 def comparison(fpts_against_bad_teams, fpts_against_good_teams):
-    diff = fpts_against_bad_teams - fpts_against_good_teams
+    diff = round(fpts_against_bad_teams - fpts_against_good_teams,2)
     if fpts_against_bad_teams > fpts_against_good_teams:
         return f"Plays better against teams below 500. Bad: {fpts_against_bad_teams} vs Good: {fpts_against_good_teams}.  Diff (bad-good): {diff}"
     elif fpts_against_bad_teams < fpts_against_good_teams:
         return f"Plays better against teams above 500. Good: {fpts_against_good_teams} vs Bad: {fpts_against_bad_teams}.  Diff (bad-good): {diff}"
     else:
         return f"No difference in production against teams below v above 500."
-
-#x, y = calc_fpts(5037871, 0, 0)
-#print(x)
-#print(y)
 
 def data_collection(string, player_id):
     player_avg_bad_teams, player_avg_good_teams = avg_fpts(player_id)
