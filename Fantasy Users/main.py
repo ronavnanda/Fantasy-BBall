@@ -31,8 +31,6 @@ def calc_fpts(player_id, month, game_num):
 
     total_fpts = ast_fpts + reb_fpts + stl_fpts + blk_fpts + to_fpts + pts_fpts + fgm_fpts + fga_fpts + ftm_fpts + fta_fpts + ftmi_fpts + three_pm_fpts
     return opponent_team_abv, total_fpts
-
-month = {"december": 0, "november": 1, "october": 2}
  
 def avg_fpts(player_id):
     URL = f"https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{player_id}/gamelog"
