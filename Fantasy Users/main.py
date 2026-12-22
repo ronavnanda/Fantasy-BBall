@@ -5,10 +5,7 @@ teams_below_500 = {"PHX", "NO", "UTAH", "LAC", "SAC", "CHI", "IND", "CLE", "TOR"
 
 jaden_mcdaniels_id = 4431671
 
-def calc_fpts(player_id, month, game_num):
-    URL = f"https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{player_id}/gamelog"
-    data = requests.get(URL).json()
-
+def calc_fpts(data, month, game_num):
     stat_line = data["seasonTypes"][0]["categories"][month]["events"][game_num]["stats"]
     #print(stat_line)
 
@@ -41,7 +38,7 @@ def avg_fpts(player_id):
     for i in range(len(data["seasonTypes"][0]["categories"])):      #0,1,2 if they played Dec, Nov, Oc. I changed from 3 cuz that assumed a player played in December, November, and October. However when running Edwards and Ingrams data_collection, they did not play those months so the method broke.
         #test case for Anthony edwards passed. Since he only played first 4 games of season, not in december. so for the script to work accounting for the fact that Edwards did not play in december that is great. Also Ingram was a test case because he missed start of season. Both passed
         for ix in range(len(data["seasonTypes"][0]["categories"][i]["events"])):        #say 5 games in december, or wtv month. len of the list gives 5. range gives 0,1,2,3,4
-            x, y = calc_fpts(player_id, i, ix)
+            x, y = calc_fpts(data, i, ix)
             if x in teams_below_500:
                 total_fpts_against_teams_below_500 += y
                 games_played_against_below_500_teams += 1
@@ -95,6 +92,12 @@ data_collection("Moussa", 4433249)
 data_collection("Ayo", 4397002)
 
 data_collection("Castle", 4845367)
+
+data_collection("Cam Spencer", 4433083)
+
+data_collection("Brunson", 3934672)
+
+data_collection("Duren", 4433621)
 
 #from the data it looks like Twolves players have increased production against GOOD teams. So is it team based or player based? Such as play-off risers. That is player independent (Risers ex: Brunson) (Slumpers ex: Duren). Also can this relationship be used to determine if a player will be a playoff riser or slumper?
 #next steps: 1) plot data using matplotlib? 2) save data? in db or json? 3) stats/hypothesis test... 4) use results from 3 to build prediction model/assistant... + ML ?
