@@ -10,7 +10,7 @@ def calc_fpts(player_id, month, game_num):
     data = requests.get(URL).json()
 
     stat_line = data["seasonTypes"][0]["categories"][month]["events"][game_num]["stats"]
-    print(stat_line)
+    #print(stat_line)
 
     game_id = data["seasonTypes"][0]["categories"][month]["events"][game_num]["eventId"]
     opponent_team_abv = data["events"][game_id]["opponent"]["abbreviation"]
@@ -40,7 +40,8 @@ def avg_fpts(player_id):
 
     total_fpts_against_teams_below_500 = games_played_against_below_500_teams = total_fpts_against_teams_above_500 = games_played_against_above_500_teams = 0
 
-    for i in range(3):      #0,1,2
+    for i in range(len(data["seasonTypes"][0]["categories"])):      #0,1,2 if they played Dec, Nov, Oc. I changed from 3 cuz that assumed a player played in December, November, and October. However when running Edwards and Ingrams data_collection, they did not play those months so the method broke.
+        #test case for Anthony edwards passed. Since he only played first 4 games of season, not in december. so for the script to work accounting for the fact that Edwards did not play in december that is great. Also Ingram was a test case because he missed start of season. Both passed
         for ix in range(len(data["seasonTypes"][0]["categories"][i]["events"])):        #say 5 games in december, or wtv month. len of the list gives 5. range gives 0,1,2,3,4
             x, y = calc_fpts(player_id, i, ix)
             if x in teams_below_500:
@@ -66,21 +67,30 @@ def comparison(fpts_against_bad_teams, fpts_against_good_teams):
 #print(x)
 #print(y)
 
-avg_against_bad_teams, avg_against_good_teams = avg_fpts(jaden_mcdaniels_id)
-print(f"Jaden McDaniels average fpts against bad teams: {avg_against_bad_teams}.")
-print(f"Jaden McDaniels average fpts against bad teams: {avg_against_good_teams}.")
-print(comparison(avg_against_bad_teams, avg_against_good_teams))
+def data_collection(string, player_id):
+    player_avg_bad_teams, player_avg_good_teams = avg_fpts(player_id)
+    return print(f"{string} results: {comparison(player_avg_bad_teams, player_avg_good_teams)}")
 
-scottie_id = 4433134
-x,y = avg_fpts(scottie_id)
-print(comparison(x,y))
+data_collection("Scottie", 4433134)
 
-jmurray_id = 3936299
-m, n = avg_fpts(3936299)
-print(comparison(m,n))
+data_collection("Jamal Murray", 3936299)
 
-yaxel_id = 5175737
-l, o = avg_fpts(5175737)
-print(comparison(l,o))
+data_collection("Yaxel", 5175737)
+
+data_collection("Harper", 5037871)
+
+data_collection("VJ", 5124612)
+
+data_collection("McDaniels", jaden_mcdaniels_id)
+
+data_collection("Cam Boozer", 5041935)
+
+data_collection("Sharpe", 4432194)
+
+data_collection("Edwards", 4594268)
+
+data_collection("Ingram", 3913176)
+
+data_collection("Moussa", 4433249)
 
 #next steps: 1) plot data using matplotlib? 2) save data? in db or json? 3) stats/hypothesis test... 4) use results from 3 to build prediction model/assistant... + ML ?
