@@ -54,10 +54,11 @@ def avg_fpts(player_id):
     return avg_against_bad_teams, avg_against_good_teams
 
 def comparison(fpts_against_bad_teams, fpts_against_good_teams):
+    diff = fpts_against_bad_teams - fpts_against_good_teams
     if fpts_against_bad_teams > fpts_against_good_teams:
-        return f"Plays better against teams below 500. Bad: {fpts_against_bad_teams} vs Good: {fpts_against_good_teams}"
+        return f"Plays better against teams below 500. Bad: {fpts_against_bad_teams} vs Good: {fpts_against_good_teams}.  Diff (bad-good): {diff}"
     elif fpts_against_bad_teams < fpts_against_good_teams:
-        return f"Plays better against teams above 500. Good: {fpts_against_good_teams} vs Bad: {fpts_against_bad_teams}"
+        return f"Plays better against teams above 500. Good: {fpts_against_good_teams} vs Bad: {fpts_against_bad_teams}.  Diff (bad-good): {diff}"
     else:
         return f"No difference in production against teams below v above 500."
 
@@ -91,4 +92,9 @@ data_collection("Ingram", 3913176)
 
 data_collection("Moussa", 4433249)
 
+data_collection("Ayo", 4397002)
+
+data_collection("Castle", 4845367)
+
+#from the data it looks like Twolves players have increased production against GOOD teams. So is it team based or player based? Such as play-off risers. That is player independent (Risers ex: Brunson) (Slumpers ex: Duren). Also can this relationship be used to determine if a player will be a playoff riser or slumper?
 #next steps: 1) plot data using matplotlib? 2) save data? in db or json? 3) stats/hypothesis test... 4) use results from 3 to build prediction model/assistant... + ML ?
