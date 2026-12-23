@@ -3,8 +3,6 @@ import requests
 
 teams_below_500 = {"PHX", "NO", "UTAH", "LAC", "SAC", "CHI", "IND", "CLE", "TOR", "BKN", "WSH", "CHA", "MIL"}
 
-jaden_mcdaniels_id = 4431671
-
 def calc_fpts(data, month, game_num):
     stat_line = data["seasonTypes"][0]["categories"][month]["events"][game_num]["stats"]
     #print(stat_line)
@@ -46,24 +44,37 @@ def avg_fpts(player_id):
                 total_fpts_against_teams_above_500 += y
                 games_played_against_above_500_teams += 1
     if games_played_against_above_500_teams == 0 or games_played_against_below_500_teams == 0:
-        return 0, 0
+        return 0, 0, 0
+
+    total_games_played = games_played_against_below_500_teams+games_played_against_above_500_teams
 
     avg_against_bad_teams = round(total_fpts_against_teams_below_500/games_played_against_below_500_teams, 2)
     avg_against_good_teams = round(total_fpts_against_teams_above_500/games_played_against_above_500_teams, 2)
-    return avg_against_bad_teams, avg_against_good_teams
+    return avg_against_bad_teams, avg_against_good_teams, total_games_played
+
+import pandas as pd
+import matplotlib.pyplot as plt
+
+rows = []
 
 def comparison(fpts_against_bad_teams, fpts_against_good_teams):
     diff = round(fpts_against_bad_teams - fpts_against_good_teams,2)
     if fpts_against_bad_teams > fpts_against_good_teams:
-        return f"Plays better against teams below 500. Bad: {fpts_against_bad_teams} vs Good: {fpts_against_good_teams}.  Diff (bad-good): {diff}"
+        msg = f"Plays better against teams below 500. Bad: {fpts_against_bad_teams} vs Good: {fpts_against_good_teams}.  Diff (bad-good): {diff}"
     elif fpts_against_bad_teams < fpts_against_good_teams:
-        return f"Plays better against teams above 500. Good: {fpts_against_good_teams} vs Bad: {fpts_against_bad_teams}.  Diff (bad-good): {diff}"
+        msg = f"Plays better against teams above 500. Good: {fpts_against_good_teams} vs Bad: {fpts_against_bad_teams}.  Diff (bad-good): {diff}"
     else:
-        return f"No difference in production against teams below v above 500."
+        msg = f"No difference in production against teams below v above 500."
+    return msg, diff
 
-def data_collection(string, player_id):
-    player_avg_bad_teams, player_avg_good_teams = avg_fpts(player_id)
-    return print(f"{string} results: {comparison(player_avg_bad_teams, player_avg_good_teams)}")
+def data_collection(name, player_id):
+    player_avg_bad_teams, player_avg_good_teams, total_games_played = avg_fpts(player_id)
+    msg, diff = comparison(player_avg_bad_teams, player_avg_good_teams)
+    print(f"{name} results: {msg}. GP: {total_games_played}")
+    rows.append({
+        "player": name,
+        "diff": diff
+    })
 
 data_collection("Scottie", 4433134)
 
@@ -75,7 +86,7 @@ data_collection("Harper", 5037871)
 
 data_collection("VJ", 5124612)
 
-data_collection("McDaniels", jaden_mcdaniels_id)
+data_collection("McDaniels", 4431671)
 
 data_collection("Cam Boozer", 5041935)
 
@@ -97,5 +108,27 @@ data_collection("Brunson", 3934672)
 
 data_collection("Duren", 4433621)
 
+data_collection("Ty Jerome", 4065733)
+
+data_collection("Maxey", 4431678)
+
+data_collection("Wemby", 5104157)
+
+data_collection("Franz Wagner", 4566434)
+
+data_collection("Cade", 4432166)
+
+df = pd.DataFrame(rows).sort_values("diff")
+print(df)
+
+ax = df.plot(kind="barh", x="player", y="diff", legend = False, figsize=(9,6))
+ax.axvline(0, color="black", linewidth=1)
+ax.set_xlabel("FPTS Difference (Bad-Good)")
+ax.set_title("Fantasy Point Production Variation Against Bad vs Good Teams.")
+plt.tight_layout()
+plt.show()
+
 #from the data it looks like Twolves players have increased production against GOOD teams. So is it team based or player based? Such as play-off risers. That is player independent (Risers ex: Brunson) (Slumpers ex: Duren). Also can this relationship be used to determine if a player will be a playoff riser or slumper?
 #next steps: 1) plot data using matplotlib? 2) save data? in db or json? 3) stats/hypothesis test... 4) use results from 3 to build prediction model/assistant... + ML ?
+
+
