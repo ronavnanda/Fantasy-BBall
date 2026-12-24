@@ -59,21 +59,23 @@ rows = []
 
 def comparison(fpts_against_bad_teams, fpts_against_good_teams):
     diff = round(fpts_against_bad_teams - fpts_against_good_teams,2)
+    percent_diff = (diff/round(fpts_against_good_teams, 2))*100 if fpts_against_good_teams != 0 else 0
     if fpts_against_bad_teams > fpts_against_good_teams:
         msg = f"Plays better against teams below 500. Bad: {fpts_against_bad_teams} vs Good: {fpts_against_good_teams}.  Diff (bad-good): {diff}"
     elif fpts_against_bad_teams < fpts_against_good_teams:
         msg = f"Plays better against teams above 500. Good: {fpts_against_good_teams} vs Bad: {fpts_against_bad_teams}.  Diff (bad-good): {diff}"
     else:
         msg = f"No difference in production against teams below v above 500."
-    return msg, diff
+    return msg, diff, percent_diff
 
 def data_collection(name, player_id):
     player_avg_bad_teams, player_avg_good_teams, total_games_played = avg_fpts(player_id)
-    msg, diff = comparison(player_avg_bad_teams, player_avg_good_teams)
+    msg, diff, percent_diff = comparison(player_avg_bad_teams, player_avg_good_teams)
     print(f"{name} results: {msg}. GP: {total_games_played}")
     rows.append({
         "player": name,
-        "diff": diff
+        "diff": diff,
+        "percent_diff": percent_diff
     })
 
 data_collection("Scottie", 4433134)
@@ -118,17 +120,17 @@ data_collection("Franz Wagner", 4566434)
 
 data_collection("Cade", 4432166)
 
-df = pd.DataFrame(rows).sort_values("diff")
+df = pd.DataFrame(rows).sort_values("percent_diff")
 print(df)
 
-ax = df.plot(kind="barh", x="player", y="diff", legend = False, figsize=(9,6))
+ax = df.plot(kind="barh", x="player", y="percent_diff", legend = False, figsize=(9,6))
 ax.axvline(0, color="black", linewidth=1)
-ax.set_xlabel("FPTS Difference (Bad-Good)")
-ax.set_title("Fantasy Point Production Variation Against Bad vs Good Teams.")
+ax.set_xlabel("FPTS Production Increase Against Bad Teams")
+ax.set_title("Fantasy Point Production Variation Against Bad Teams. Baseline: Good Teams.")
 plt.tight_layout()
 plt.show()
 
 #from the data it looks like Twolves players have increased production against GOOD teams. So is it team based or player based? Such as play-off risers. That is player independent (Risers ex: Brunson) (Slumpers ex: Duren). Also can this relationship be used to determine if a player will be a playoff riser or slumper?
-#next steps: 1) plot data using matplotlib? 2) save data? in db or json? 3) stats/hypothesis test... 4) use results from 3 to build prediction model/assistant... + ML ?
+#next steps: 1) save data? in db or json? 2) stats/hypothesis test... 3) use results from 3 to build prediction model/assistant... + ML ?
 
 
